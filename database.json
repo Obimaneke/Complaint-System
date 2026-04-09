@@ -1,0 +1,114 @@
+{
+  "rules": {
+    "users": {
+      ".read": "auth != null",
+      ".write": "root.child('users').child(auth.uid).exists() || !data.exists()",
+      "$uid": {
+        ".validate": "newData.hasChildren(['email','role','name','studentId','dept','createdAt'])",
+        "email": {".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9._%+-]+@biu\\.edu\\.ng$/)"},
+        "role": {".validate": "newData.isString() && (newData.val() === 'student' || newData.val() === 'admin')"},
+        "name": {".validate": "newData.isString() && newData.val().length > 2 && newData.val().length <= 100"},
+        "studentId": {".validate": "newData.isString() && newData.val().matches(/^BIU\\/[A-Z]+\\/[0-9]{4}\\/[0-9]+$/)"},
+        "dept": {".validate": "newData.isString() && newData.val().length > 1"},
+        "createdAt": {".validate": "newData.isString()"},
+        ".read": "auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'admin'",
+        ".write": "auth.uid === $uid"
+      }
+    },
+    "submissions": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      ".indexOn": ["userId","status","dateSubmitted","priority","category"],
+      "$submissionId": {
+        ".validate": "newData.hasChildren(['id','userId','type','category','subject','description','priority','status','dateSubmitted'])",
+        "id": {".validate": "newData.isNumber()"},
+        "userId": {".validate": "newData.isNumber()"},
+        "type": {".validate": "newData.isString() && (newData.val() === 'complaint' || newData.val() === 'feedback')"},
+        "category": {".validate": "newData.isString() && newData.val().length > 2"},
+        "subject": {".validate": "newData.isString() && newData.val().length >= 5 && newData.val().length <= 150"},
+        "description": {".validate": "newData.isString() && newData.val().length >= 10 && newData.val().length <= 5000"},
+        "priority": {".validate": "newData.isString() && (newData.val() === 'low' || newData.val() === 'medium' || newData.val() === 'high')"},
+        "status": {".validate": "newData.isString() && (newData.val() === 'pending' || newData.val() === 'in-progress' || newData.val() === 'resolved' || newData.val() === 'closed')"},
+        "dateSubmitted": {".validate": "newData.isString()"},
+        "staffResponse": {".validate": "newData.val() === null || (newData.isString() && newData.val().length <= 5000)"},
+        "dateResponded": {".validate": "newData.val() === null || newData.isString()"},
+        ".read": "root.child('submissions').child($submissionId).child('userId').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin'",
+        ".write": "root.child('submissions').child($submissionId).child('userId').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin'"
+      }
+    },
+    "responses": {
+      ".read": "auth != null",
+      ".write": "root.child('users').child(auth.uid).child('role').val() === 'admin'",
+      ".indexOn": ["submissionId","staffId","dateResponded"],
+      "$responseId": {
+        ".validate": "newData.hasChildren(['submissionId','staffId','response','status','dateResponded'])",
+        "submissionId": {".validate": "newData.isNumber()"},
+        "staffId": {".validate": "newData.isNumber()"},
+        "response": {".validate": "newData.isString() && newData.val().length >= 5 && newData.val().length <= 5000"},
+        "status": {".validate": "newData.isString()"},
+        "dateResponded": {".validate": "newData.isString()"}
+      }
+    },
+    "analytics": {
+      ".read": "root.child('users').child(auth.uid).child('role').val() === 'admin'",
+      ".write": "root.child('users').child(auth.uid).child('role').val() === 'admin'",
+      ".indexOn": ["date","category","status"],
+      "submissions_by_status": {
+        ".validate": "newData.hasChildren(['pending','in_progress','resolved','closed'])",
+        "pending": {".validate": "newData.isNumber()"},
+        "in_progress": {".validate": "newData.isNumber()"},
+        "resolved": {".validate": "newData.isNumber()"},
+        "closed": {".validate": "newData.isNumber()"}
+      },
+      "submissions_by_category": {
+        ".validate": "newData.exists()"
+      }
+    },
+    "audit_logs": {
+      ".read": "root.child('users').child(auth.uid).child('role').val() === 'admin'",
+      ".write": "root.child('users').child(auth.uid).child('role').val() === 'admin'",
+      ".indexOn": ["userId","action","timestamp"],
+      "$logId": {
+        ".validate": "newData.hasChildren(['userId','action','entityType','entityId','timestamp','changes'])",
+        "userId": {".validate": "newData.isNumber()"},
+        "action": {".validate": "newData.isString() && (newData.val() === 'CREATE' || newData.val() === 'UPDATE' || newData.val() === 'DELETE')"},
+        "entityType": {".validate": "newData.isString()"},
+        "entityId": {".validate": "newData.isNumber()"},
+        "timestamp": {".validate": "newData.isString()"},
+        "changes": {".validate": "newData.exists() || newData.val() === null"}
+      }
+    },
+    "notifications": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      ".indexOn": ["userId","read","timestamp"],
+      "$notifId": {
+        ".validate": "newData.hasChildren(['userId','type','relatedSubmissionId','message','read','timestamp'])",
+        "userId": {".validate": "newData.isNumber()"},
+        "type": {".validate": "newData.isString() && (newData.val() === 'submitted' || newData.val() === 'responded' || newData.val() === 'status_changed')"},
+        "relatedSubmissionId": {".validate": "newData.isNumber()"},
+        "message": {".validate": "newData.isString()"},
+        "read": {".validate": "newData.isBoolean()"},
+        "timestamp": {".validate": "newData.isString()"}
+      }
+    },
+    "settings": {
+      ".read": "auth != null",
+      ".write": "root.child('users').child(auth.uid).child('role').val() === 'admin'",
+      "systemConfig": {
+        ".validate": "newData.hasChildren(['appName','university','version','maxSubmissionsPerMonth','autoArchiveAfterDays'])",
+        "appName": {".validate": "newData.isString()"},
+        "university": {".validate": "newData.isString()"},
+        "version": {".validate": "newData.isString()"},
+        "maxSubmissionsPerMonth": {".validate": "newData.isNumber() && newData.val() > 0"},
+        "autoArchiveAfterDays": {".validate": "newData.isNumber() && newData.val() > 0"}
+      },
+      "categories": {
+        ".validate": "newData.exists()"
+      },
+      "departments": {
+        ".validate": "newData.exists()"
+      }
+    }
+  }
+}

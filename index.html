@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BIU — Student Complaint & Feedback System</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<div id="school-banner" class="school-banner" style="display:none">
+  BENSON IDAHOSA UNIVERSITY — STUDENT COMPLAINT & FEEDBACK MANAGEMENT SYSTEM
+</div>
+
+<nav id="main-nav" style="display:none">
+  <div class="nav-brand">
+    <img src="data:image/jpeg;base64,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" class="nav-logo" alt="BIU Logo"/>
+    <div class="nav-name">
+      Benson Idahosa University
+      <span>Student Complaint & Feedback System</span>
+    </div>
+  </div>
+  <div class="nav-links" id="nav-links"></div>
+  <div class="nav-user">
+    <div class="nav-avatar" id="nav-avatar">?</div>
+    <span class="nav-uname" id="nav-username"></span>
+    <button class="logout-btn" onclick="g_logout()">Logout</button>
+  </div>
+</nav>
+
+<div id="auth-page" class="page active">
+  <div class="auth-card">
+    <div class="auth-header">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4TymRXhpZgAATU0AKgAAAAgABQEaAAUAAAABAAAASgEbAAUAAAABAAAAUgEoAAMAAAABAAIAAAITAAMAAAABAAEAAIdpAAQAAAABAAAAWgAAALQAAABIAAAAAQAAAEgAAAABAAeQAAAHAAAABDAyMjGRAQAHAAAABAECAwCgAAAHAAAABDAxMDCgAQADAAAAAQABAACgAgAEAAAAAQAAATygAwAEAAAAAQAAATykBgADAAAAAQAAAAAAAAAAAAYBAwADAAAAAQAGAAABGgAFAAAAAQAAAQIBGwAFAAAAAQAAAQoBKAADAAAAAQACAAACAQAEAAAAAQAAARICAgAEAAAAAQAAO4oAAAAAAAAASAAAAAEAAABIAAAAAf/Y/9sAhAABAQEBAQECAQECAwICAgMEAwMDAwQFBAQEBAQFBgUFBQUFBQYGBgYGBgYGBwcHBwcHCAgICAgJCQkJCQkJCQkJAQEBAQICAgQCAgQJBgUGCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQn/3QAEAAr/wAARCACgAKADASIAAhEBAxEB/8QBogAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoLEAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1fbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAooooAoooooAooooAKKKKACiiigAooooA5RRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAf/9L+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAooooAKKKKACiiigAooooA5RRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAf/Z" class="auth-logo-img" alt="Logo"/>
+      <p class="auth-title">BIU Complaint System</p>
+      <p class="auth-sub">Student Feedback & Complaint Management</p>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="a_switchTab('login')">Login</button>
+      <button class="auth-tab" onclick="a_switchTab('register')">Register</button>
+    </div>
+    <div class="auth-body">
+      <div id="login-form">
+        <div class="role-selector">
+          <button class="role-btn active" onclick="a_selectRole('student', this)">Student</button>
+          <button class="role-btn" onclick="a_selectRole('admin', this)">Staff</button>
+        </div>
+        <div id="auth-msg"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="l-email" placeholder="Enter your BIU email"/></div>
+        <div class="form-group"><label>Password</label><input type="password" id="l-pass" placeholder="Enter password"/></div>
+        <button class="btn-primary" onclick="a_doLogin()">Sign In</button>
+        <p class="auth-note">Demo: student@biu.edu.ng / admin@biu.edu.ng (both pass123)</p>
+      </div>
+      <div id="register-form" style="display:none">
+        <div class="role-selector">
+          <button class="role-btn active" onclick="a_selectRole('student', this)">Student</button>
+          <button class="role-btn" onclick="a_selectRole('admin', this)">Staff</button>
+        </div>
+        <div id="auth-msg"></div>
+        <div class="two-col">
+          <div class="form-group"><label>First Name</label><input type="text" id="r-first" placeholder="First name"/></div>
+          <div class="form-group"><label>Last Name</label><input type="text" id="r-last" placeholder="Last name"/></div>
+        </div>
+        <div class="form-group"><label>Matric / Staff ID</label><input type="text" id="r-id" placeholder="E.g. BIU/2024/001"/></div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="r-email" placeholder="Your BIU email"/></div>
+        <div class="form-group"><label>Faculty / Department</label>
+          <select id="r-dept">
+            <option>Computer Science</option>
+            <option>Engineering</option>
+            <option>Administration (Staff)</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Password</label><input type="password" id="r-pass" placeholder="Min. 6 characters"/></div>
+        <button class="btn-primary" onclick="a_doRegister()">Create Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="app-pages" style="display:none">
+  <div id="page-dashboard" class="page">
+    <div class="main-content">
+      <div class="page-title" id="dash-title">Welcome back!</div>
+      <div class="page-sub">Here's a summary of your submissions at Benson Idahosa University.</div>
+      <div class="stats-grid" id="dash-stats"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Recent Submissions</span>
+          <button class="btn-sm" style="background:rgba(255,255,255,0.15);color:#fff" onclick="g_showPage('page-submit')">+ New Submission</button>
+        </div>
+        <div id="student-table"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-submit" class="page">
+    <div class="main-content">
+      <div class="page-title">Submit Complaint or Feedback</div>
+      <div class="page-sub">Fill in the form carefully. All submissions will be reviewed by BIU Staff.</div>
+      <div class="submit-card">
+        <div id="submit-msg"></div>
+        <div class="two-col">
+          <div class="form-group"><label>Type</label>
+            <select id="s-type">
+              <option value="complaint">Complaint</option>
+              <option value="feedback">Feedback / Suggestion</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Category</label>
+            <select id="s-cat">
+              <option>Academic / Lecture</option>
+              <option>Examination</option>
+              <option>Hostel / Accommodation</option>
+              <option>School Fees / Finance</option>
+              <option>Library</option>
+              <option>Cafeteria / Facilities</option>
+              <option>ICT / Student Portal</option>
+              <option>Staff Conduct</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Subject</label><input type="text" id="s-subj" placeholder="Brief title of your complaint or feedback"/></div>
+        <div class="form-group"><label>Description</label><textarea id="s-desc" placeholder="Describe your issue or suggestion in detail. Be as specific as possible…"></textarea></div>
+        <div class="form-group"><label>Priority</label>
+          <select id="s-pri">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High / Urgent</option>
+          </select>
+        </div>
+        <hr class="divider"/>
+        <button id="submit-btn" class="btn-primary btn-blue" onclick="s_submit()">Submit to BIU</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-track" class="page">
+    <div class="main-content">
+      <div class="page-title">Track My Submissions</div>
+      <div class="page-sub">Monitor the status of your complaints and feedback at BIU.</div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">All My Submissions</span></div>
+        <div id="track-table"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-admin" class="page">
+    <div class="main-content">
+      <div class="page-title">Admin Dashboard</div>
+      <div class="page-sub">Benson Idahosa University — Complaint & Feedback Management Panel</div>
+      <div class="stats-grid" id="admin-stats"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">All Submissions</span>
+          <select id="admin-filter" onchange="ad_renderTable()" style="padding:5px 10px;border-radius:5px;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.15);color:#fff;font-family:'Open Sans',sans-serif;font-size:0.83rem">
+            <option value="all">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="in-progress">In Progress</option>
+            <option value="resolved">Resolved</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+        <div id="admin-table"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-profile" class="page">
+    <div class="main-content">
+      <div class="page-title">My Profile</div>
+      <div class="page-sub">Your BIU account information.</div>
+      <div class="profile-card" id="profile-content"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay" onclick="m_closeOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-title">Submission Detail</span>
+      <button class="modal-close" onclick="m_close()">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
